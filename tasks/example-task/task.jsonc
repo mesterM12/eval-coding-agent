@@ -1,0 +1,9 @@
+{
+  "name": "example-task",
+  "prompt": "prompt.md",
+  "workspace": "workspace",
+  "rubric": "rubric.md",
+  "verify": [
+    "test -f hello.txt"
+  ]
+}

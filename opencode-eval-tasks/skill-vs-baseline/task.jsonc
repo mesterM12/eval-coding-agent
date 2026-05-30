@@ -1,0 +1,9 @@
+{
+  "name": "skill-vs-baseline",
+  "prompt": "prompt.md",
+  "workspace": "workspace",
+  "rubric": "rubric.md",
+  "verify": [
+    "npm run greet"
+  ]
+}

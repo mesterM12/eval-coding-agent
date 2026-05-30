@@ -1,0 +1,25 @@
+{
+  "tasksDir": "opencode-eval-tasks/acme-sku-normalizer-only",
+  "outputDir": "runs",
+  "repetitions": 1,
+  "concurrency": 1,
+  "blindJudging": true,
+  "targets": [
+    {
+      "name": "opencode-baseline",
+      "timeoutMs": 120000,
+      "command": "opencode run --format json --dangerously-skip-permissions \"Complete the attached development task.\" --file {prompt_file}"
+    },
+    {
+      "name": "opencode-with-acme-sku-normalizer-skill",
+      "timeoutMs": 120000,
+      "command": "mkdir -p .opencode/skills && cp -R {config_dir}/sample-skills/acme-sku-normalizer .opencode/skills/acme-sku-normalizer && opencode run --format json --dangerously-skip-permissions \"Complete the attached development task. Use the acme-sku-normalizer skill if it applies.\" --file {prompt_file}"
+    }
+  ],
+  "judge": {
+    "name": "opencode-judge",
+    "timeoutMs": 120000,
+    "command": "opencode run --format json --dangerously-skip-permissions \"Evaluate the attached run and return only strict JSON.\" --file {judge_prompt_file}",
+    "scoreScale": "0-100"
+  }
+}

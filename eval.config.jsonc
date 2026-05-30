@@ -1,0 +1,33 @@
+{
+  // Where task folders live.
+  "tasksDir": "tasks",
+
+  // Where run artifacts are written.
+  "outputDir": "runs",
+
+  // Default is 1. Increase for stochastic comparisons.
+  "repetitions": 1,
+
+  // Default is 1 to avoid credential, cache, and rate-limit contention.
+  "concurrency": 1,
+
+  // Hide target names from the evaluator.
+  "blindJudging": true,
+
+  "targets": [
+    {
+      "name": "opencode-baseline",
+      "command": "opencode run --format json --dangerously-skip-permissions \"Complete the task described in the attached prompt file.\" --file {prompt_file}"
+    },
+    {
+      "name": "opencode-with-skill",
+      "command": "opencode run --format json --dangerously-skip-permissions \"Complete the task described in the attached prompt file. Use the relevant available skill if one applies.\" --file {prompt_file}"
+    }
+  ],
+
+  "judge": {
+    "name": "opencode-judge",
+    "command": "opencode run --format json --dangerously-skip-permissions \"Evaluate the attached run and return only strict JSON.\" --file {judge_prompt_file}",
+    "scoreScale": "0-100"
+  }
+}

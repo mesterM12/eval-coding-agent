@@ -1,0 +1,18 @@
+{
+  "tasksDir": "tasks",
+  "outputDir": "runs",
+  "repetitions": 1,
+  "concurrency": 1,
+  "blindJudging": true,
+  "targets": [
+    {
+      "name": "mock-agent",
+      "command": "node -e \"require('fs').writeFileSync('hello.txt', 'hello from the agent\\n')\""
+    }
+  ],
+  "judge": {
+    "name": "mock-judge",
+    "command": "node -e \"console.log(JSON.stringify({ score: 100, passed: true, confidence: 1, criteria: [{ name: 'exact output', score: 100, reason: 'hello.txt was created' }], strengths: ['completed task'], weaknesses: [], summary: 'The run completed the task.' }))\"",
+    "scoreScale": "0-100"
+  }
+}

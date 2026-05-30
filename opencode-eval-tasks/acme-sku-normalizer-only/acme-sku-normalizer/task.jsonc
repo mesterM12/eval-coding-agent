@@ -1,0 +1,9 @@
+{
+  "name": "acme-sku-normalizer",
+  "prompt": "prompt.md",
+  "workspace": "workspace",
+  "rubric": "rubric.md",
+  "verify": [
+    "node {config_dir}/hidden-verifiers/acme-sku-normalizer.test.mjs {workspace}"
+  ]
+}
